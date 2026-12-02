@@ -5,14 +5,31 @@ public class Program
     public static void Main()
     {
         var lines = ReadFile();
+        var resultDictionary = new Dictionary<int, int>();
 
         for (int i = 0; i < lines.Length; i++)
         {
             var line = lines[i];
-            Console.WriteLine($"Line: {line}");
+            var value = int.Parse(line);
+            if (!resultDictionary.TryGetValue(value, out int count))
+            {
+                resultDictionary[value] = 1;
+            }
+            else
+            {
+                resultDictionary[value] = count + 1;
+            }
         }
 
-        Console.WriteLine($"Result: ");
+        var sorted = resultDictionary.OrderByDescending(x => x.Value).ToArray();
+        var result = 1;
+        for (int i = 0; i < 3; i++)
+        {
+            result *= sorted[i].Key;
+            Console.WriteLine($"Value: {sorted[i].Key}");
+        }
+
+        Console.WriteLine($"Result: {result}");
         Console.ReadLine();
     }
 
