@@ -21,7 +21,7 @@ public class Program
             }
         }
 
-        var sorted = resultDictionary.OrderByDescending(x => x.Value).ToArray();
+        var sorted = resultDictionary.OrderBy(x => x.Value).ToArray();
         var result = 1;
         for (int i = 0; i < 3; i++)
         {
